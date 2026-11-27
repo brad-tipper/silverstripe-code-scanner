@@ -1,8 +1,8 @@
 <?php
 
-namespace CodeScanner\Extensions;
+namespace BradTipper\CodeScanner\Extensions;
 
-use CodeScanner\Services\ReportBuilder;
+use BradTipper\CodeScanner\Services\ReportBuilder;
 use RuntimeException;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;

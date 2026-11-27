@@ -1,8 +1,8 @@
 <?php
 
-namespace CodeScanner\Tests;
+namespace BradTipper\CodeScanner\Tests;
 
-use CodeScanner\Services\VersionAnalyser;
+use BradTipper\CodeScanner\Services\VersionAnalyser;
 use SilverStripe\Dev\SapphireTest;
 
 class VersionAnalyserTest extends SapphireTest

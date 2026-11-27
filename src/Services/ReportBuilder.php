@@ -1,8 +1,8 @@
 <?php
 
-namespace CodeScanner\Services;
+namespace BradTipper\CodeScanner\Services;
 
-use CodeScanner\Models\ScanReport;
+use BradTipper\CodeScanner\Models\ScanReport;
 use SilverStripe\Core\Injector\Injectable;
 
 /**

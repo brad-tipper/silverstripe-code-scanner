@@ -1,6 +1,6 @@
 <?php
 
-namespace CodeScanner\Services;
+namespace BradTipper\CodeScanner\Services;
 
 use Composer\Semver\Comparator;
 use Composer\Semver\Semver;
@@ -58,7 +58,8 @@ class VersionAnalyser
         $stable = [];
         foreach ($releases as $release) {
             $version = (string) ($release['version'] ?? '');
-            if ($version !== '' && VersionParser::parseStability($version) === 'stable' && $this->isComparable($version)) {
+            $isStable = $version !== '' && VersionParser::parseStability($version) === 'stable';
+            if ($isStable && $this->isComparable($version)) {
                 $stable[] = $version;
             }
         }
@@ -82,7 +83,8 @@ class VersionAnalyser
             if ($this->major($version) === $major) {
                 $result['latestInMajor'] = $version;
             }
-            if ($affected
+            if (
+                $affected
                 && $result['safeVersion'] === null
                 && Comparator::greaterThan($this->normalise($version), $current)
                 && $this->matchAdvisories($version, $advisories) === []

@@ -1,9 +1,9 @@
 <?php
 
-namespace CodeScanner\Tests;
+namespace BradTipper\CodeScanner\Tests;
 
-use CodeScanner\Models\ScanReport;
-use CodeScanner\Services\LockFileReader;
+use BradTipper\CodeScanner\Models\ScanReport;
+use BradTipper\CodeScanner\Services\LockFileReader;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\SapphireTest;
 use SilverStripe\SiteConfig\SiteConfig;

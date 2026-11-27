@@ -1,9 +1,9 @@
 <?php
 
-namespace CodeScanner\Jobs;
+namespace BradTipper\CodeScanner\Jobs;
 
-use CodeScanner\Services\Notifier;
-use CodeScanner\Services\Scanner;
+use BradTipper\CodeScanner\Services\Notifier;
+use BradTipper\CodeScanner\Services\Scanner;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\ORM\FieldType\DBDatetime;
 use Symbiote\QueuedJobs\Services\AbstractQueuedJob;

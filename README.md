@@ -1,5 +1,7 @@
 # Silverstripe Code Scanner
 
+[![CI](https://github.com/brad-tipper/silverstripe-code-scanner/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brad-tipper/silverstripe-code-scanner/actions/workflows/ci.yml)
+
 Adds a **Software** tab to Settings (SiteConfig) that lists every package in `composer.lock` and flags:
 
 - **Vulnerable** versions, using the [Packagist security advisory API](https://packagist.org/apidoc)
@@ -19,12 +21,12 @@ The package is not on Packagist, so first add its repository to your project's `
 
 ```json
 "repositories": [
-    { "type": "vcs", "url": "<git URL of this repository>" }
+    { "type": "vcs", "url": "https://github.com/brad-tipper/silverstripe-code-scanner" }
 ]
 ```
 
 ```sh
-composer require codescanner/silverstripe-code-scanner:dev-main
+composer require bradtipper/silverstripe-code-scanner:dev-main
 ```
 
 Then build the database and run the first scan:
@@ -62,17 +64,17 @@ Everything is optional. Put it in your project's YAML, for example `app/_config/
 ---
 Name: app-code-scanner
 ---
-CodeScanner\Services\PackagistClient:
+BradTipper\CodeScanner\Services\PackagistClient:
   # Packagist asks API users for a contact address and may block clients without one.
   # It is sent to Packagist in the User-Agent header.
   contact_email: 'you@example.com'
 
-CodeScanner\Services\Scanner:
+BradTipper\CodeScanner\Services\Scanner:
   # Never sent to Packagist. Wildcards are allowed.
   excluded_packages:
     - 'mycompany/*'
 
-CodeScanner\Services\LockFileReader:
+BradTipper\CodeScanner\Services\LockFileReader:
   include_dev: true     # include "packages-dev"
   # lock_path: '/absolute/path/to/composer.lock'
 ```
@@ -80,7 +82,7 @@ CodeScanner\Services\LockFileReader:
 ## API
 
 ```yaml
-CodeScanner\Control\ApiController:
+BradTipper\CodeScanner\Control\ApiController:
   enabled: true
   token: 'replace-with-a-long-random-string'
 ```
@@ -162,7 +164,7 @@ Run it as the same user as your web server to avoid cache permission problems.
 If you already run [`symbiote/silverstripe-queuedjobs`](https://github.com/silverstripe/silverstripe-queuedjobs):
 
 ```yaml
-CodeScanner\Jobs\DailyScanJob:
+BradTipper\CodeScanner\Jobs\DailyScanJob:
   enabled: true
   run_at: '03:17'   # server time
 ```
@@ -172,7 +174,7 @@ Build the database to queue the first run. Each run queues the next one, even if
 ## Email notifications
 
 ```yaml
-CodeScanner\Services\Notifier:
+BradTipper\CodeScanner\Services\Notifier:
   recipients:
     - 'ops@example.com'
   from: 'website@example.com'   # optional if Email.admin_email is set
@@ -190,13 +192,11 @@ After each successful command line or queued scan, recipients get a list of vuln
 
 ## Development
 
-Add the module to a Silverstripe project as a Composer path repository, install PHPUnit there, then run from the project root:
+See [CONTRIBUTING.md](CONTRIBUTING.md) for running the tests, the pull request workflow and releases. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
-```sh
-vendor/bin/phpunit vendor/codescanner/silverstripe-code-scanner/tests/php
-```
+## Licence
 
-Tests use mocked Packagist responses.
+[BSD-3-Clause](LICENSE)
 
 ## Background
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace CodeScanner\Cli;
+namespace BradTipper\CodeScanner\Cli;
 
-use CodeScanner\Services\ScanRunner;
+use BradTipper\CodeScanner\Services\ScanRunner;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;

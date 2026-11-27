@@ -1,8 +1,8 @@
 <?php
 
-namespace CodeScanner\Control;
+namespace BradTipper\CodeScanner\Control;
 
-use CodeScanner\Services\ScanRunner;
+use BradTipper\CodeScanner\Services\ScanRunner;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
 use SilverStripe\Control\HTTPRequest;

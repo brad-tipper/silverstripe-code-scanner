@@ -3,4 +3,4 @@ Name: codescanner
 ---
 SilverStripe\SiteConfig\SiteConfig:
   extensions:
-    - CodeScanner\Extensions\SiteConfigSoftwareExtension
+    - BradTipper\CodeScanner\Extensions\SiteConfigSoftwareExtension

@@ -1,8 +1,8 @@
 <?php
 
-namespace CodeScanner\Tests;
+namespace BradTipper\CodeScanner\Tests;
 
-use CodeScanner\Control\ApiController;
+use BradTipper\CodeScanner\Control\ApiController;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\FunctionalTest;
 

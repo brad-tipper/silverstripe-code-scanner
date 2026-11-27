@@ -1,8 +1,8 @@
 <?php
 
-namespace CodeScanner\Control;
+namespace BradTipper\CodeScanner\Control;
 
-use CodeScanner\Services\ReportBuilder;
+use BradTipper\CodeScanner\Services\ReportBuilder;
 use Psr\Log\LoggerInterface;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\HTTPRequest;

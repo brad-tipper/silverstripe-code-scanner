@@ -1,8 +1,8 @@
 <?php
 
-namespace CodeScanner\Models;
+namespace BradTipper\CodeScanner\Models;
 
-use CodeScanner\Jobs\DailyScanJob;
+use BradTipper\CodeScanner\Jobs\DailyScanJob;
 use SilverStripe\ORM\DataObject;
 
 /**

@@ -1,6 +1,6 @@
 <?php
 
-namespace CodeScanner\Services;
+namespace BradTipper\CodeScanner\Services;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;

@@ -1,12 +1,12 @@
 <?php
 
-namespace CodeScanner\Tests;
+namespace BradTipper\CodeScanner\Tests;
 
-use CodeScanner\Models\ScanReport;
-use CodeScanner\Services\LockFileReader;
-use CodeScanner\Services\PackagistClient;
-use CodeScanner\Services\ReportBuilder;
-use CodeScanner\Services\Scanner;
+use BradTipper\CodeScanner\Models\ScanReport;
+use BradTipper\CodeScanner\Services\LockFileReader;
+use BradTipper\CodeScanner\Services\PackagistClient;
+use BradTipper\CodeScanner\Services\ReportBuilder;
+use BradTipper\CodeScanner\Services\Scanner;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;

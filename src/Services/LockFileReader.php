@@ -1,6 +1,6 @@
 <?php
 
-namespace CodeScanner\Services;
+namespace BradTipper\CodeScanner\Services;
 
 use RuntimeException;
 use SilverStripe\Core\Config\Configurable;
