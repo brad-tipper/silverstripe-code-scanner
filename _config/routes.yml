@@ -1,0 +1,26 @@
+---
+Name: codescanner-routes
+After: '#coreroutes'
+---
+# The API route always exists, but answers 404 unless the API is enabled.
+SilverStripe\Control\Director:
+  rules:
+    'code-scanner/api': CodeScanner\Control\ApiController
+---
+Name: codescanner-cli-cms5
+After: '#coreroutes'
+Except:
+  classexists: 'SilverStripe\Cli\Sake'
+---
+# Command line only: the controller answers 404 to web requests.
+SilverStripe\Control\Director:
+  rules:
+    'code-scanner/scan': CodeScanner\Control\ScanController
+---
+Name: codescanner-cli-cms6
+Only:
+  classexists: 'SilverStripe\Cli\Sake'
+---
+SilverStripe\Cli\Sake:
+  commands:
+    'code-scanner:scan': CodeScanner\Cli\ScanCommand
