@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="silverstripe-code-scanner">
+    <file>src</file>
+    <file>tests</file>
+    <arg value="p"/>
+    <arg name="extensions" value="php"/>
+
+    <rule ref="PSR12"/>
+
+    <!-- These return early when an optional dependency is missing -->
+    <rule ref="PSR1.Files.SideEffects">
+        <exclude-pattern>src/Jobs/DailyScanJob.php</exclude-pattern>
+        <exclude-pattern>src/Cli/ScanCommand.php</exclude-pattern>
+    </rule>
+</ruleset>

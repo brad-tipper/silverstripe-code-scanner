@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    # Weekly, to catch breakage from new Silverstripe and dependency releases
+    - cron: '23 4 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          tools: composer, phpcs:4.0.4
+      - name: Validate composer.json
+        run: composer validate --strict --no-check-lock
+      - name: Check PHP syntax
+        run: find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Check coding standard
+        run: phpcs
+
+  test:
+    name: CMS ${{ matrix.cms }}, PHP ${{ matrix.php }}, ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { cms: '5', php: '8.1', db: mysql }
+          - { cms: '5', php: '8.3', db: sqlite }
+          - { cms: '5', php: '8.4', db: mysql }
+          - { cms: '6', php: '8.3', db: mysql }
+          - { cms: '6', php: '8.3', db: sqlite }
+          - { cms: '6', php: '8.4', db: mysql }
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      DB_DRIVER: ${{ matrix.db }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, gd, mysqli, pdo_mysql, sqlite3, tidy, zip
+          tools: composer
+          coverage: none
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ matrix.cms }}-${{ matrix.php }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-${{ matrix.cms }}-${{ matrix.php }}-
+      - name: Create test project
+        run: .github/scripts/create-test-project.sh "${{ matrix.cms }}" "$RUNNER_TEMP/app" "$GITHUB_WORKSPACE"
+      - name: Run PHPUnit
+        working-directory: ${{ runner.temp }}/app
+        # A skipped test means something is missing from the test project
+        run: >-
+          vendor/bin/phpunit
+          --bootstrap vendor/silverstripe/framework/tests/bootstrap.php
+          --fail-on-skipped --fail-on-warning
+          vendor/bradtipper/silverstripe-code-scanner/tests/php
+      - name: Smoke test
+        run: .github/scripts/smoke-test.sh "${{ matrix.cms }}" "$RUNNER_TEMP/app"
+
+  without-queuedjobs:
+    name: CMS ${{ matrix.cms }} without queuedjobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        cms: ['5', '6']
+    env:
+      DB_DRIVER: sqlite
+      WITH_QUEUEDJOBS: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: intl, gd, sqlite3, tidy, zip
+          tools: composer
+          coverage: none
+      - name: Create test project
+        run: .github/scripts/create-test-project.sh "${{ matrix.cms }}" "$RUNNER_TEMP/app" "$GITHUB_WORKSPACE"
+      - name: Smoke test
+        run: .github/scripts/smoke-test.sh "${{ matrix.cms }}" "$RUNNER_TEMP/app"
+
+  # The single check required by branch protection, so the matrix can change
+  # without editing the repository rules
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [lint, test, without-queuedjobs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check every job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = "success" ] || exit 1
+          done
