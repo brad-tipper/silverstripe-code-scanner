@@ -6,6 +6,8 @@ Notable changes to this module are recorded here. The format follows
 
 ## Unreleased
 
+## 0.1.0 - 2026-11-28
+
 ### Added
 
 - "Software" tab in SiteConfig listing `composer.lock` packages, with security advisories,

@@ -26,7 +26,7 @@ The package is not on Packagist, so first add its repository to your project's `
 ```
 
 ```sh
-composer require bradtipper/silverstripe-code-scanner:dev-main
+composer require bradtipper/silverstripe-code-scanner:^0.1
 ```
 
 Then build the database and run the first scan:
